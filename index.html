@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sterburta – Rejsy ze sternikiem | Zatoka Gdańska</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -98,6 +103,15 @@ section{padding:5.5rem 2rem}
 .cen-list li{padding:.35rem 0;color:var(--muted);font-size:.88rem;display:flex;align-items:flex-start;gap:.6rem;line-height:1.4}
 .cen-list li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
 .cen-note{text-align:center;color:var(--muted);font-size:.8rem;font-style:italic}
+.cen-extra{max-width:680px;margin:1.8rem auto 0;border:1px solid var(--border);border-radius:12px;background:var(--bg2);overflow:hidden}
+.cen-extra-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.6rem;background:none;border:none;color:var(--text);font-family:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer}
+.cen-extra-ico{flex-shrink:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--accent);transition:transform .25s}
+.cen-extra.open .cen-extra-ico{transform:rotate(45deg)}
+.cen-extra-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.cen-extra-body p{padding:0 1.6rem;color:var(--muted);font-size:.92rem;line-height:1.6;margin-bottom:1rem}
+.cen-extra-body .cen-list{padding:0 1.6rem;margin-bottom:1rem}
+.cen-extra-body .btn{margin:0 1.6rem 1.6rem}
+.cen-extra.open .cen-extra-body{max-height:600px}
 
 /* ── BOOKING FORM ── */
 .book-wrap{max-width:680px;margin:0 auto}
@@ -349,20 +363,37 @@ footer p{margin-bottom:.2rem}
         <a href="#kalendarz" class="btn btn-outline" style="width:100%">Rezerwuj ten pakiet</a>
       </div>
       <div class="cen-card">
-        <div class="cen-name">Imprezy firmowe</div>
-        <div class="cen-dur">⏱ wieczory panieńskie / kawalerskie</div>
-        <div class="cen-price">Zapytaj o wycenę</div>
-        <div class="cen-pax">👥 dopasowane do grupy</div>
+        <div class="cen-name">TAXI Gdynia → Hel</div>
+        <div class="cen-dur">⏱ szybki transfer łodzią</div>
+        <div class="cen-price">700 zł <span>/ kurs</span></div>
+        <div class="cen-pax">👥 do 8 osób</div>
+        <ul class="cen-list">
+          <li>Szybkie taxi wodne z Gdyni na Hel</li>
+          <li>Doświadczony sternik</li>
+          <li>Kamizelki ratunkowe</li>
+          <li>Bez stania w korkach</li>
+        </ul>
+        <a href="#kalendarz" class="btn btn-outline" style="width:100%">Rezerwuj ten pakiet</a>
+      </div>
+    </div>
+    <p class="cen-note">* Ceny orientacyjne. Dokładna wycena po kontakcie. W sezonie letnim (lipiec–sierpień) ceny mogą być wyższe.</p>
+
+    <div class="cen-extra">
+      <button class="cen-extra-toggle" onclick="toggleCenExtra(this)">
+        <span>Imprezy firmowe / wieczory panieńskie i kawalerskie</span>
+        <div class="cen-extra-ico">+</div>
+      </button>
+      <div class="cen-extra-body">
+        <p>Organizujemy rejsy na imprezy firmowe, wieczory panieńskie i kawalerskie. Program, długość rejsu i liczbę osób dopasowujemy indywidualnie do grupy.</p>
         <ul class="cen-list">
           <li>Doświadczony sternik</li>
           <li>Kamizelki ratunkowe</li>
           <li>Indywidualny program rejsu</li>
           <li>Wycena po rozmowie</li>
         </ul>
-        <a href="#kalendarz" class="btn btn-outline" style="width:100%">Zapytaj o wycenę</a>
+        <a href="#kalendarz" class="btn btn-outline">Zapytaj o wycenę</a>
       </div>
     </div>
-    <p class="cen-note">* Ceny orientacyjne. Dokładna wycena po kontakcie. W sezonie letnim (lipiec–sierpień) ceny mogą być wyższe.</p>
   </div>
 </section>
 
@@ -724,6 +755,10 @@ function toggleFaq(btn) {
   const was  = item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
   if (!was) item.classList.add('open');
+}
+
+function toggleCenExtra(btn) {
+  btn.closest('.cen-extra').classList.toggle('open');
 }
 
 // ── CONTACT FORM ────────────────────────────────────────────
